@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ماهگردمون مبارک فرنوشکم</title>
+  <style>
+    :root {
+      --radius: 18px;
+      --card-bg: rgba(255, 255, 255, 0.3);
+      --backdrop: blur(10px);
+      --text: #2a2a2a;
+      --shadow: 0 10px 30px rgba(0,0,0,.15);
+    }
+
+    /* Day (pink→white) */
+    body.theme-day {
+      --bg1: #ffd2e1; /* soft pink */
+      --bg2: #ffffff; /* white */
+      --accent: #e91e63; /* deep pink */
+      --accent-2: #ff80ab;
+      --text: #2a2a2a;
+    }
+
+    /* Night (purple→black) */
+    body.theme-night {
+      --bg1: #3a0d5e; /* deep purple */
+      --bg2: #000000; /* black */
+      --accent: #b388ff; /* soft violet */
+      --accent-2: #7c4dff;
+      --text: #f3eaff;
+      --card-bg: rgba(20, 16, 29, 0.4);
+    }
+
+    /* Base layout */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Vazirmatn", "IRANSans", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: start;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3vw, 40px);
+      letter-spacing: .5px;
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0,0,0,.15);
+    }
+
+    .sub {
+      opacity: .85;
+      font-size: 14px;
+    }
+
+    .container {
+      width: min(950px, 92vw);
+      margin: 20px auto 60px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: var(--backdrop);
+      -webkit-backdrop-filter: var(--backdrop);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+
+    .player {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .cover {
+      width: 160px;
+      height: 160px;
+      border-radius: calc(var(--radius) - 6px);
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), rgba(0,0,0,.18)),
+                  linear-gradient(135deg, var(--accent-2), var(--accent));
+    }
+
+    .controls {
+      display: grid;
+      gap: 12px;
+      align-self: stretch;
+    }
+
+    audio { width: 100%; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+    .btn:active { transform: translateY(0); opacity: .9; }
+
+    .poem {
+      min-height: 240px;
+      outline: none;
+      padding: 16px;
+      border-radius: calc(var(--radius) - 6px);
+      background: rgba(255,255,255,.45);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px dashed rgba(0,0,0,.12);
+      line-height: 1.9;
+      font-size: 18px;
+      white-space: pre-wrap;
+    }
+
+    .poem::placeholder { color: #777; }
+
+    footer {
+      text-align: center;
+      padding: 16px; font-size: 12px; opacity: .8;
+    }
+
+    /* Falling hearts */
+    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .heart {
+      position: absolute;
+      top: -30px;
+      font-size: 18px;
+      animation: fall linear forwards;
+      opacity: .9;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.25));
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0.85; }
+    }
+
+    /* Theme toggle */
+    .toolbar { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+    .toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.4);
+      padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6);
+      box-shadow: var(--shadow);
+      cursor: pointer; user-select: none;
+    }
+
+    @media (max-width: 640px) {
+      .player { grid-template-columns: 1fr; }
+      .cover { width: 100%; height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ماهگردمون مبارک فرنوشکم</h1>
+      <div class="toolbar">
+        
+        <button class="btn" id="uploadCoverBtn">انتخاب تصویر کاور</button>
+        <span class="toggle" id="themeToggle" title="تغییر حالت روز/شب">تغییر تم</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card player">
+        <img id="cover" class="cover" alt="کاور" src="far.jpg" />
+        <div class="controls">
+          <audio id="audio" controls preload="metadata" src="lala.wav"></audio>
+          
+        </div>
+      </section>
+
+      <section class="card">
+        
+        <div class="row" style="margin-top:10px; justify-content: space-between;">
+          <div id="poem" class="poem" contenteditable="true" spellcheck="false" placeholder="بخواب ای ماهِ شب‌های بی‌پایان من ،
+ای تجسّمِ رویایِ جانِ من،
+
+چشمان تو  چون دریایِ آرامش 
+ نگاه تو چون فانوسِی در شب های تاریک من.
+
+لبانت چون شرابِ سرخِ جاویدان،
+لبخندت خورشیدِی پنهان ،
+
+موجِ موهای تو ، دریایی ست  بی‌پایان،
+سایه‌ی مژگان تو، آرامِی ست در جان .
+
+بخواب ای عشقِ جاودانه‌ی من بخواب،
+که جهانم  را روشن تر از  ایمانِم  کردی.
+بخواب 
+فرنوشکم 
+بخواب
+فرنوشکم 
+بخواب زندگیم"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>With ❤ for Farnoosh ساخته شده توسط غریب اشنا</footer>
+  </div>
+
+  <!-- Hearts layer -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Hidden inputs -->
+  <input type="file" id="audioInput" accept="audio/*" hidden>
+  <input type="file" id="coverInput" accept="image/*" hidden>
+
+  <script>
+    // Theme: auto by time + manual toggle
+    const hour = new Date().getHours();
+    const prefersNight = (hour >= 19 || hour < 7);
+    document.body.classList.add(prefersNight ? 'theme-night' : 'theme-day');
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('theme-night');
+      document.body.classList.toggle('theme-day');
+      localStorage.setItem('theme', document.body.classList.contains('theme-night') ? 'night' : 'day');
+    });
+
+    // Respect saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.body.classList.remove('theme-night','theme-day');
+      document.body.classList.add(savedTheme === 'night' ? 'theme-night' : 'theme-day');
+    }
+
+    // Player: upload + cover
+    const audio = document.getElementById('audio');
+    const cover = document.getElementById('cover');
+
+    const audioInput = document.getElementById('audioInput');
+    const coverInput = document.getElementById('coverInput');
+
+    document.getElementById('uploadAudioBtn').onclick = () => audioInput.click();
+    document.getElementById('uploadCoverBtn').onclick = () => coverInput.click();
+
+    audioInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      audio.src = url;
+      audio.play().catch(()=>{});
+      localStorage.setItem('audioName', file.name);
+    });
+
+    coverInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      cover.src = url;
+      localStorage.setItem('coverSet', '1');
+    });
+
+    // Default cover placeholder (gradient heart)
+    function setDefaultCover(){
+      const svg = encodeURIComponent(`<?xml version='1.0' encoding='UTF-8'?>
+        <svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'>
+          <defs>
+            <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0%' stop-color='%23ff80ab'/>
+              <stop offset='100%' stop-color='%23e91e63'/>
+            </linearGradient>
+          </defs>
+          <rect width='100%' height='100%' fill='url(%23g)'/>
+          <g transform='translate(200 200)'>
+            <path d='M 0 -40 C -35 -85 -120 -60 -120 5 C -120 70 -40 115 0 150 C 40 115 120 70 120 5 C 120 -60 35 -85 0 -40 Z' fill='white' opacity='0.85'/>
+          </g>
+        </svg>`);
+      cover.src = `data:image/svg+xml;charset=utf-8,${svg}`;
+    }
+    setDefaultCover();
+
+    // Poem: autosave
+    const poemEl = document.getElementById('poem');
+    const saveBtn = document.getElementById('savePoem');
+    const POEM_KEY = 'farnoosh_poem_v1';
+
+    // Load saved poem if exists
+    const savedPoem = localStorage.getItem(POEM_KEY);
+    if (savedPoem) poemEl.innerText = savedPoem;
+
+    // Autosave on input
+    poemEl.addEventListener('input', () => {
+      localStorage.setItem(POEM_KEY, poemEl.innerText);
+    });
+    saveBtn.addEventListener('click', () => {
+      localStorage.setItem(POEM_KEY, poemEl.innerText);
+      saveBtn.innerText = 'ذخیره شد ✓';
+      setTimeout(()=> saveBtn.innerText='ذخیره شعر', 1200);
+    });
+
+    // Falling hearts generator
+    const heartsLayer = document.getElementById('hearts');
+    const heartChars = ['❤','💗','💖','💘','💝'];
+
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      el.style.left = Math.random()*100 + 'vw';
+      const duration = 6 + Math.random()*6;
+      const size = 14 + Math.random()*18;
+      el.style.fontSize = size + 'px';
+      el.style.animationDuration = duration + 's';
+      heartsLayer.appendChild(el);
+      setTimeout(()=> el.remove(), duration*1000 + 1000);
+    }
+
+    // Sprinkle hearts
+    let heartTimer = setInterval(spawnHeart, 500);
+    // Reduce intensity when tab is hidden
+    document.addEventListener('visibilitychange', () => {
+      clearInterval(heartTimer);
+      heartTimer = setInterval(spawnHeart, document.hidden ? 1600 : 500);
+    });
+  </script>
+</body>
+</html>
